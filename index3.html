@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pan Lobster and Grille | Food Truck</title>
+<meta name="description" content="Fresh Maine lobster delivered every morning. Lobster rolls, fresh fish, and signature lobster plantain bowls." />
+
+<style>
+:root{
+--bg:#070b16;
+--card:#0f1730;
+--text:#f4f7ff;
+--muted:#b9c6ff;
+--line:rgba(255,255,255,.12);
+--accent:#ff5a5f;
+--accent2:#00d4ff;
+--shadow: 0 14px 40px rgba(0,0,0,.35);
+--radius: 18px;
+--max: 1100px;
+--font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:var(--font);
+color:var(--text);
+background:
+radial-gradient(900px 500px at 10% 10%, rgba(255,90,95,.25), transparent 55%),
+radial-gradient(800px 500px at 90% 10%, rgba(0,212,255,.18), transparent 55%),
+radial-gradient(900px 700px at 50% 90%, rgba(255,90,95,.15), transparent 60%),
+var(--bg);
+line-height:1.55;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+
+header{
+position:sticky;top:0;z-index:50;
+backdrop-filter: blur(12px);
+background: rgba(7,11,22,.68);
+border-bottom:1px solid var(--line);
+}
+nav{
+display:flex;align-items:center;justify-content:space-between;
+height:70px;
+}
+.brand{
+display:flex;align-items:center;gap:12px;
+font-weight:900;letter-spacing:.2px;
+}
+.logo{
+width:38px;height:38px;border-radius:12px;
+background:linear-gradient(135deg,var(--accent),var(--accent2));
+box-shadow: var(--shadow);
+}
+.links{display:flex;gap:14px;align-items:center}
+.links a{
+padding:9px 10px;border-radius:12px;color:var(--muted);
+border:1px solid transparent;
+font-weight:600;
+}
+.links a:hover{
+color:var(--text);
+border-color:var(--line);
+background:rgba(255,255,255,.05);
+}
+
+.btn{
+display:inline-flex;align-items:center;justify-content:center;
+padding:12px 16px;border-radius:999px;
+border:1px solid var(--line);
+background:rgba(255,255,255,.06);
+box-shadow: var(--shadow);
+gap:10px;
+transition:transform .12s ease, background .12s ease, border-color .12s ease;
+font-weight:800;
+}
+.btn:hover{
+transform:translateY(-1px);
+background:rgba(255,255,255,.10);
+border-color:rgba(255,255,255,.22)
+}
+.btn.primary{
+border:none;
+background:linear-gradient(90deg,var(--accent),var(--accent2));
+color:#06101b;
+}
+
+.hero{padding:70px 0 30px}
+.grid{
+display:grid;
+grid-template-columns: 1.1fr .9fr;
+gap:18px;
+align-items:stretch;
+}
+.panel{
+border:1px solid var(--line);
+background:rgba(255,255,255,.05);
+border-radius:var(--radius);
+box-shadow: var(--shadow);
+overflow:hidden;
+}
+.heroCard{padding:30px}
+h1{
+font-size:clamp(34px, 4.5vw, 56px);
+line-height:1.05;
+margin:0 0 12px;
+}
+.lead{
+color:var(--muted);
+font-size:clamp(16px, 1.6vw, 18px);
+margin:0 0 16px;
+}
+.ctaRow{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.badge{
+padding:8px 10px;border-radius:999px;font-size:13px;
+border:1px solid var(--line);
+background:rgba(255,255,255,.05);
+color:var(--muted);
+font-weight:600;
+}
+
+.sideCard{padding:18px}
+.sideCard h2{margin:0 0 8px;font-size:20px}
+.sideCard p{margin:0;color:var(--muted)}
+.miniGrid{
+margin-top:14px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+.mini{
+padding:14px;
+border-radius:14px;
+border:1px solid var(--line);
+background:rgba(15,23,48,.55);
+}
+.mini strong{display:block;font-size:18px}
+.mini span{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+
+section{padding:46px 0}
+.sectionTitle{margin-bottom:14px}
+h2{margin:0;font-size:26px}
+.sub{margin:6px 0 0;color:var(--muted)}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:14px;
+}
+.card{padding:18px}
+.icon{
+width:44px;height:44px;border-radius:14px;
+display:grid;place-items:center;
+background:rgba(255,255,255,.06);
+border:1px solid var(--line);
+margin-bottom:10px;
+font-size:20px;
+}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+
+.twoCol{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
+}
+.box{padding:18px}
+ul{margin:10px 0 0 18px;color:var(--muted)}
+li{margin:6px 0}
+
+.menuGrid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:14px;
+}
+.menuItem{
+padding:18px;
+display:flex;
+flex-direction:column;
+gap:6px;
+}
+.menuItem strong{font-size:16px}
+.menuItem span{color:var(--muted);font-size:14px}
+
+.contactGrid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
+}
+form{display:grid;gap:10px}
+input, textarea{
+width:100%;
+padding:12px 12px;
+border-radius:12px;
+border:1px solid var(--line);
+background:rgba(15,23,48,.55);
+color:var(--text);
+outline:none;
+}
+input:focus, textarea:focus{border-color:rgba(255,90,95,.7)}
+textarea{min-height:120px;resize:vertical}
+
+footer{
+padding:28px 0 42px;
+color:var(--muted);
+border-top:1px solid var(--line);
+background:rgba(7,11,22,.45)
+}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tiny{font-size:13px}
+
+@media (max-width: 900px){
+.grid{grid-template-columns:1fr}
+.cards{grid-template-columns:1fr}
+.twoCol{grid-template-columns:1fr}
+.menuGrid{grid-template-columns:1fr}
+.contactGrid{grid-template-columns:1fr}
+.links{display:none}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="wrap">
+<nav>
+<a class="brand" href="#top">
+<span class="logo" aria-hidden="true"></span>
+<span>Pan Lobster and Grille</span>
+</a>
+
+<div class="links">
+<a href="#about">About</a>
+<a href="#menu">Menu</a>
+<a href="#why">Why Us</a>
+<a href="#contact">Contact</a>
+<a class="btn" href="tel:9738666340">Call</a>
+</div>
+</nav>
+</div>
+</header>
+
+<main id="top">
+<div class="wrap">
+
+<section class="hero">
+<div class="grid">
+
+<div class="panel heroCard">
+<h1>Fresh Maine Lobster.<br>Served Fast.</h1>
+<p class="lead">
+Pan Lobster and Grille is a food truck bringing fresh seafood to your neighborhood —
+featuring lobster rolls, fresh fish, and our signature lobster plantain bowls.
+</p>
+
+<div class="ctaRow">
+<a class="btn primary" href="tel:9738666340">Call to Book Us →</a>
+<a class="btn" href="#menu">See Menu</a>
+</div>
+
+<div class="badges">
+<span class="badge">Maine Lobster Delivered Daily</span>
+<span class="badge">Family Friendly</span>
+<span class="badge">Fresh Fish Market Feel</span>
+</div>
+</div>
+
+<div class="panel sideCard">
+<h2>Food Truck Catering</h2>
+<p>
+Perfect for family events, festivals, schools, corporate lunches, and private parties.
+</p>
+
+<div class="miniGrid">
+<div class="mini">
+<strong>Daily Fresh</strong>
+<span>Maine lobster delivered every morning</span>
+</div>
+<div class="mini">
+<strong>Unique Menu</strong>
+<span>Lobster rolls + plantain bowls</span>
+</div>
+<div class="mini">
+<strong>Fast Service</strong>
+<span>Great food without the wait</span>
+</div>
+<div class="mini">
+<strong>Fair Workplace</strong>
+<span>Equality and rewarding jobs</span>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="why">
+<div class="sectionTitle">
+<h2>Why Pan Lobster and Grille?</h2>
+<p class="sub">
+People want new seafood experiences — fresh, high-quality, and memorable.
+</p>
+</div>
+
+<div class="cards">
+<div class="panel card">
+<div class="icon">🦞</div>
+<h3>Fresh Maine Lobster</h3>
+<p>Delivered every morning so your meal tastes like the coast — not the freezer.</p>
+</div>
+
+<div class="panel card">
+<div class="icon">🐟</div>
+<h3>Menu Variety</h3>
+<p>We combine lobster, fresh fish, and creative bowls so everyone finds something they love.</p>
+</div>
+
+<div class="panel card">
+<div class="icon">✨</div>
+<h3>A Unique Experience</h3>
+<p>More than “just seafood” — we create atmosphere, flavor, and a sense of place.</p>
+</div>
+</div>
+</section>
+
+<section id="menu">
+<div class="sectionTitle">
+<h2>Menu Highlights</h2>
+<p class="sub">A few favorites. (You can replace these anytime.)</p>
+</div>
+
+<div class="menuGrid">
+<div class="panel menuItem">
+<strong>Classic Lobster Roll</strong>
+<span>Fresh Maine lobster, toasted bun, signature seasoning.</span>
+</div>
+
+<div class="panel menuItem">
+<strong>Signature Lobster Plantain Bowl</strong>
+<span>Our special combo: lobster + sweet plantains + fresh toppings.</span>
+</div>
+
+<div class="panel menuItem">
+<strong>Fresh Fish Plates</strong>
+<span>Grilled or fried options with sides and sauces.</span>
+</div>
+
+<div class="panel menuItem">
+<strong>Seafood Basket</strong>
+<span>Family-friendly favorites, served hot and crispy.</span>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="sectionTitle">
+<h2>About Us</h2>
+<p class="sub">Fresh seafood, quality service, and a business built with values.</p>
+</div>
+
+<div class="twoCol">
+<div class="panel box">
+<h3 style="margin:0 0 10px">Our Mission</h3>
+<p style="margin:0;color:var(--muted)">
+Pan Lobster and Grille was created to stand out — not only as a new seafood food truck,
+but as one that delivers consistently high-quality seafood, variety, and a unique atmosphere.
+</p>
+</div>
+
+<div class="panel box">
+<h3 style="margin:0 0 10px">Our Values</h3>
+<ul>
+<li>Fresh ingredients and high standards</li>
+<li>Family-friendly environment</li>
+<li>Equality, fairness, and a rewarding workplace</li>
+<li>Superior customer service</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="sectionTitle">
+<h2>Contact</h2>
+<p class="sub">Want to book the truck or ask about events? Reach out anytime.</p>
+</div>
+
+<div class="contactGrid">
+<div class="panel box">
+<h3 style="margin:0 0 10px">Call or Text</h3>
+<p style="margin:0;color:var(--muted)">
+<b>Daphnee Elysee</b><br>
+<a class="btn primary" style="margin-top:12px" href="tel:9738666340">📞 973-866-6340</a>
+</p>
+
+<p style="margin:16px 0 0;color:var(--muted);font-size:14px">
+You can also add your Instagram and your weekly locations here.
+</p>
+</div>
+
+<div class="panel box">
+<h3 style="margin:0 0 10px">Send a Message</h3>
+
+<!-- This form is a placeholder. To make it send messages, connect it to a service like Formspree. -->
+<form onsubmit="event.preventDefault(); alert('Thanks! This demo form does not send yet.');">
+<input type="text" name="name" placeholder="Your name" required />
+<input type="email" name="email" placeholder="Your email" required />
+<textarea name="message" placeholder="Tell us about your event..." required></textarea>
+<button class="btn primary" type="submit">Send Message →</button>
+</form>
+</div>
+</div>
+</section>
+
+</div>
+</main>
+
+<footer>
+<div class="wrap">
+<div class="foot">
+<div class="tiny">
+© <span id="year"></span> Pan Lobster and Grille • Food Truck
+</div>
+<div class="tiny">
+Built for fresh seafood lovers 🦞🐟
+</div>
+</div>
+</div>
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
